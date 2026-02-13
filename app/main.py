@@ -2,16 +2,28 @@ from fastapi import FastAPI
 from sqlalchemy import text
 from app.database.database import engine
 from app.database.base import Base
+from app.models.persona import Persona
+from app.models.usuario import Usuario
+from app.models.alumno import Alumno
+from app.models.carrera import Carrera
+from app.models.rol import Rol
+from app.models.permiso import Permiso
+from app.models.usuario_rol import UsuarioRol
+from app.models.rol_permiso import RolPermiso
 
 app = FastAPI(title="Infomatrix API")
 
-Base.metadata.create_all(bind=engine)
+@app.on_event("startup")
+def startup():
+    Base.metadata.create_all(bind=engine)
+    print("Base de datos creada")
+
 
 @app.get("/")
 def root():
-    return {"message": "API Infomatrix funcionando "}
+    return {"message": "Api funcionando correctamente"}
 
-@app.get("/test-db")
+@app.get("/test_db")
 def test_db():
     with engine.connect() as connection:
         result = connection.execute(text("SELECT 1"))
