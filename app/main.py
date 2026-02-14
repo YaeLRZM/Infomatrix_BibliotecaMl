@@ -10,14 +10,15 @@ from app.models.rol import Rol
 from app.models.permiso import Permiso
 from app.models.usuario_rol import UsuarioRol
 from app.models.rol_permiso import RolPermiso
+from app.core.init_db import create_db
 
 app = FastAPI(title="Infomatrix API")
 
 @app.on_event("startup")
 def startup():
     Base.metadata.create_all(bind=engine)
-    print("Base de datos creada")
-
+    create_db()
+    print("Base de datos creada y administrador inicializado")
 
 @app.get("/")
 def root():
