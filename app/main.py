@@ -11,14 +11,17 @@ from app.models.permiso import Permiso
 from app.models.usuario_rol import UsuarioRol
 from app.models.rol_permiso import RolPermiso
 from app.core.init_db import create_db
-from app.routes import alumnos
-from app.routes import carreras
+from app.routes import alumnos_routes
+from app.routes import carreras_routes
+from app.routes import auth_routes
 
 
 app = FastAPI(title="Infomatrix API")
 
-app.include_router(alumnos.router)
-app.include_router(carreras.router)
+app.include_router(alumnos_routes.router)
+app.include_router(carreras_routes.router)
+app.include_router(auth_routes.router)
+
 
 @app.on_event("startup")
 def startup():

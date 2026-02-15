@@ -27,7 +27,7 @@ def create_db():
         "crear_usuario","editar_usuario","eliminar_usuario","ver_usuarios",
 
         # Control de carreras
-        "crear_carrera","editar_carrera","eliminar_carrera","ver_carreras",
+        "crear_carrera","editar_carrera","eliminar_carrera",
 
         # Control de alumnos
         "crear_alumno","editar_alumno","eliminar_alumno","ver_alumnos",

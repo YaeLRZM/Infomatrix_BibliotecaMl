@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, String, ForeignKey
 from app.database.base import Base
+from sqlalchemy.orm import relationship
 
 class Alumno(Base):
     __tablename__ = "alumnos"
@@ -9,3 +10,6 @@ class Alumno(Base):
     id_carrera = Column(Integer, ForeignKey("carreras.id_carrera"))
     num_control = Column(String, unique=True, index=True)
     semestre = Column(String)
+
+    carrera = relationship("Carrera")
+    persona = relationship("Persona")

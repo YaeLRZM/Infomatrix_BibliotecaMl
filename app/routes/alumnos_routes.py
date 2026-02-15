@@ -7,7 +7,7 @@ from app.models.usuario import Usuario
 from app.models.alumno import Alumno
 from app.models.rol import Rol
 from app.models.usuario_rol import UsuarioRol
-from app.schemas.alumno import AlumnoCreate
+from app.schemas.alumno_schema import AlumnoCreate
 
 router = APIRouter(prefix="/alumnos", tags=["Alumnos"])
 
