@@ -9,3 +9,21 @@ class AlumnoCreate(BaseModel):
     semestre: str
     fecha_creacion: str
     activo: bool
+
+class AlumnoUpdate(BaseModel):
+    id_carrera: int
+    num_control: str
+    semestre: str
+
+class AlumnoResponse(BaseModel): 
+    id: int
+    nombre: str
+    correo: str
+    carrera: str
+    num_control: str
+    semestre: str
+    fecha_creacion: str
+    activo: bool
+
+    class Config:
+        orm_mode = True

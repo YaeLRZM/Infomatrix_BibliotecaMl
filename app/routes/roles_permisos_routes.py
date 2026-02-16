@@ -23,3 +23,19 @@ def quitar_permiso(
     user = Depends(require_permission("quitar_permisos"))
 ):
     return quitar_permiso_de_rol(db, id_rol, id_permiso)
+
+@router.get("/rol/{id_rol}")
+def ver_permisos_de_rol(
+    id_rol: int,
+    db: Session = Depends(get_db),
+    user = Depends(require_permission("ver_permisos"))
+):
+    return obtener_permisos_por_rol(db, id_rol)
+
+
+@router.get("/roles")
+def ver_roles_con_permisos(
+    db: Session = Depends(get_db),
+    user = Depends(require_permission("ver_permisos"))
+):
+    return obtener_roles_con_permisos(db)
