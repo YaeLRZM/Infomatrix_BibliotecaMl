@@ -33,10 +33,10 @@ def create_db():
         "crear_alumno","editar_alumno","eliminar_alumno","ver_alumnos",
 
         # Control de roles
-        "crear_rol","editar_rol","eliminar_rol","ver_roles",
+        "crear_rol","editar_rol","eliminar_rol","ver_roles","asignar_roles","quitar_roles",
 
         # Control de permisos
-        "crear_permiso","editar_permiso","eliminar_permiso","ver_permisos",
+        "crear_permiso","editar_permiso","eliminar_permiso","ver_permisos", "asignar_permisos","quitar_permisos",
 
         # Reportes
         "crear_reportes","editar_reportes","eliminar_reportes","ver_reportes",
