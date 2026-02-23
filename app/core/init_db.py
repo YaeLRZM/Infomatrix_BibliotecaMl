@@ -92,6 +92,7 @@ def create_db():
         "aprobar_prestamo",
         "prestar_material",
         "recibir_devolucion",
+        "ver_reportes",
 
         #Control de asistencia
         "registrar_asistencia",

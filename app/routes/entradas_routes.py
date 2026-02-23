@@ -11,7 +11,7 @@ router = APIRouter(prefix="/entradas", tags=["Entradas a Biblioteca"])
 def crear_entrada(
     data: EntradaCreate, 
     db: Session = Depends(get_db),
-    user = Depends(require_permission("registrar_asistencia")) # Permiso requerido
+    user = Depends(require_permission("registrar_asistencia")) 
 ):
     try:
         return registrar_entrada(db, data)
@@ -21,6 +21,6 @@ def crear_entrada(
 @router.get("")
 def listar_entradas(
     db: Session = Depends(get_db),
-    user = Depends(require_permission("ver_asistencia")) # Permiso requerido
+    user = Depends(require_permission("ver_asistencia")) 
 ):
     return obtener_entradas(db)
