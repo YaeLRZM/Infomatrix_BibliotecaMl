@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.database.database import get_db
-from app.auth.dependencies import require_permission  # <-- 1. Importamos la dependencia de seguridad
+from app.auth.dependencies import require_permission 
 from app.schemas.usuario_schema import UsuarioCreate, UsuarioUpdate
 from app.services.usuarios_service import *
 
@@ -10,7 +10,7 @@ router = APIRouter(prefix="/personal", tags=["Gestión de Personal"])
 @router.get("/")
 def get_personal(
     db: Session = Depends(get_db),
-    user = Depends(require_permission("ver_usuarios"))  # <-- 2. Protegemos lectura
+    user = Depends(require_permission("ver_usuarios"))  
 ):
     return obtener_usuarios_personal(db)
 
@@ -18,7 +18,7 @@ def get_personal(
 def create_personal(
     data: UsuarioCreate, 
     db: Session = Depends(get_db),
-    user = Depends(require_permission("crear_usuario"))  # <-- 3. Protegemos creación
+    user = Depends(require_permission("crear_usuario")) 
 ):
     try:
         return crear_usuario_personal(db, data)
@@ -30,7 +30,7 @@ def update_personal(
     id_usuario: int, 
     data: UsuarioUpdate, 
     db: Session = Depends(get_db),
-    user = Depends(require_permission("editar_usuario"))  # <-- 4. Protegemos edición
+    user = Depends(require_permission("editar_usuario"))  
 ):
     try:
         return actualizar_usuario_personal(db, id_usuario, data)
@@ -41,7 +41,7 @@ def update_personal(
 def toggle_estado_personal(
     id_usuario: int, 
     db: Session = Depends(get_db),
-    user = Depends(require_permission("eliminar_usuario"))  # <-- 5. Protegemos desactivación
+    user = Depends(require_permission("eliminar_usuario")) 
 ):
     try:
         return cambiar_estado_usuario(db, id_usuario)

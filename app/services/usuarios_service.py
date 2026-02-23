@@ -7,7 +7,6 @@ from app.models.rol import Rol
 from app.models.usuario_rol import UsuarioRol
 
 def obtener_usuarios_personal(db: Session):
-    # Traemos Usuarios, Personas y Roles, EXCLUYENDO 'admin' y 'alumno'
     resultados = db.query(Usuario, Persona, Rol)\
         .join(Persona, Usuario.id_persona == Persona.id_persona)\
         .join(UsuarioRol, Usuario.id_usuario == UsuarioRol.id_usuario)\
@@ -29,16 +28,13 @@ def obtener_usuarios_personal(db: Session):
     return lista_personal
 
 def crear_usuario_personal(db: Session, data):
-    # 1. Validar correo duplicado
     if db.query(Persona).filter(Persona.correo == data.correo).first():
         raise ValueError("El correo ya está registrado en el sistema")
 
-    # 2. Medida de seguridad: Validar que no intenten crear un admin o alumno por aquí
     rol = db.query(Rol).filter(Rol.id_rol == data.id_rol).first()
     if not rol or rol.nombre in ["admin", "alumno"]:
         raise ValueError("Rol inválido o no permitido para el módulo de personal")
 
-    # 3. Crear Persona (Se asigna la fecha de creación automáticamente)
     nueva_persona = Persona(
         correo=data.correo,
         nombre=data.nombre,
@@ -48,7 +44,6 @@ def crear_usuario_personal(db: Session, data):
     db.commit()
     db.refresh(nueva_persona)
 
-    # 4. Crear Usuario
     nuevo_usuario = Usuario(
         id_persona=nueva_persona.id_persona,
         password=bcrypt.hash(data.password),
@@ -58,7 +53,6 @@ def crear_usuario_personal(db: Session, data):
     db.commit()
     db.refresh(nuevo_usuario)
 
-    # 5. Asignar el Rol
     nuevo_usuario_rol = UsuarioRol(
         id_usuario=nuevo_usuario.id_usuario,
         id_rol=data.id_rol
@@ -105,7 +99,6 @@ def cambiar_estado_usuario(db: Session, id_usuario: int):
     if not usuario:
         raise ValueError("Usuario no encontrado")
 
-    # Invertimos el estado (True a False, False a True)
     usuario.activo = not usuario.activo
     db.commit()
 
