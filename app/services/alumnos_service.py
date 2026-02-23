@@ -10,6 +10,9 @@ from app.models.carrera import Carrera
 def crear_alumno(db: Session, data):
     if db.query(Persona).filter_by(correo=data.correo).first():
         raise ValueError("El correo ya está registrado")
+    
+    if db.query(Alumno).filter_by(num_control=data.num_control).first():
+        raise ValueError("El número de control ya está registrado")
 
     persona = Persona(
         correo=data.correo,
@@ -54,7 +57,7 @@ def obtener_alumnos(db: Session):
         .join(Persona, Alumno.id_persona == Persona.id_persona)\
         .join(Usuario, Persona.id_persona == Usuario.id_persona)\
         .join(Carrera, Alumno.id_carrera == Carrera.id_carrera)\
-        .filter(Usuario.activo == True).all() 
+        .all()
 
     lista_alumnos = []
     for alumno, persona, usuario, carrera in resultados:
@@ -62,6 +65,7 @@ def obtener_alumnos(db: Session):
             "id": alumno.id_alumno, 
             "nombre": persona.nombre,
             "correo": persona.correo,
+            "id_carrera": alumno.id_carrera,
             "carrera": carrera.nombre, 
             "num_control": alumno.num_control,
             "semestre": alumno.semestre,
@@ -106,6 +110,10 @@ def actualizar_alumno(db: Session, id_alumno: int, data):
     if data.id_carrera is not None:
         alumno.id_carrera = data.id_carrera
     if data.num_control is not None:
+        if data.num_control != alumno.num_control:
+             existe = db.query(Alumno).filter_by(num_control=data.num_control).first()
+             if existe:
+                 raise ValueError("El número de control ya está registrado")
         alumno.num_control = data.num_control
     if data.semestre is not None:
         alumno.semestre = data.semestre
@@ -136,19 +144,18 @@ def actualizar_alumno(db: Session, id_alumno: int, data):
         "activo": usuario.activo
     }
 
-def eliminar_alumno(db: Session, id_alumno: int):
+def cambiar_estado_alumno(db: Session, id_alumno: int):
     alumno = db.query(Alumno).get(id_alumno)
-
     if not alumno:
         raise ValueError("Alumno no encontrado")
 
     usuario = db.query(Usuario).filter(Usuario.id_persona == alumno.id_persona).first()
-
     if not usuario:
         raise ValueError("Usuario asociado no encontrado")
 
-    usuario.activo = False
+    usuario.activo = not usuario.activo 
     
     db.commit()
     
-    return {"msg": "Alumno desactivado correctamente"}
+    estado_texto = "activado" if usuario.activo else "desactivado"
+    return {"msg": f"Alumno {estado_texto} correctamente", "activo": usuario.activo}

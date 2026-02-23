@@ -8,12 +8,28 @@ from app.models.usuario_rol import UsuarioRol
 from app.models.permiso import Permiso
 from app.models.rol_permiso import RolPermiso
 from app.models.carrera import Carrera
+from app.models.biblioteca import Biblioteca
 from app.core.security import hash_password
 
 def create_db():
     db: Session = SessionLocal()
 
     print("Verificando sistema...")
+
+    biblioteca = db.query(Biblioteca).filter_by(
+        nombre="Biblioteca Ing. Víctor Bravo Ahuja - Instituto Tecnológico de Oaxaca"
+    ).first()
+
+    if not biblioteca:
+        db.add(Biblioteca(
+            nombre="Biblioteca Ing. Víctor Bravo Ahuja - Instituto Tecnológico de Oaxaca",
+            clave="BLIBIOTECAVBA",
+            direccion="Av. Ing. Víctor Bravo Ahuja No. 125. Esq. Calzada Tecnológico, Centro, CP 68030, Oaxaca de Juárez, Oaxaca"
+        ))
+        db.commit()
+        print("Biblioteca Central creada")
+
+    print("Verificando roles...")
 
     roles = ["admin", "personal", "alumno"]
 
@@ -27,7 +43,7 @@ def create_db():
         "crear_usuario","editar_usuario","eliminar_usuario","ver_usuarios",
 
         # Control de carreras
-        "crear_carrera","editar_carrera","eliminar_carrera",
+        "crear_carrera","editar_carrera","eliminar_carrera","ver_carreras",
 
         # Control de alumnos
         "crear_alumno","editar_alumno","eliminar_alumno","ver_alumnos",
@@ -136,12 +152,12 @@ def create_db():
     print("Carreras registradas")
 
     persona = db.query(Persona).filter_by(
-        correo="admin@infomatrix.com"
+        correo="admin@itoaxaca.edu.mx"
     ).first()
 
     if not persona:
         persona = Persona(
-            correo="admin@infomatrix.com",
+            correo="admin@itoaxaca.edu.mx",
             nombre="Administrador",
             fecha_creacion=datetime.now()
         )

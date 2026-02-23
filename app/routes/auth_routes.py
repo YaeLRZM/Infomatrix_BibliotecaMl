@@ -6,6 +6,7 @@ from app.models.persona import Persona
 from app.models.usuario import Usuario
 from app.models.usuario_rol import UsuarioRol
 from app.models.alumno import Alumno
+from app.models.rol_permiso import RolPermiso
 from app.schemas.auth_schema import LoginRequest
 from app.core.security import verify_password, create_access_token
 
@@ -30,6 +31,15 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
 
     roles_texto = " y ".join(roles)
 
+    # permisos
+    permisos_set = set()
+    for rel in roles_rel:
+        rol_permisos = db.query(RolPermiso).filter_by(id_rol=rel.id_rol).all()
+        for rp in rol_permisos:
+            permisos_set.add(rp.permiso.nombre)
+    
+    lista_permisos = list(permisos_set)
+
     # verificar si es alumno
     alumno = db.query(Alumno).filter_by(id_persona=persona.id_persona).first()
 
@@ -41,7 +51,8 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
         "token_type": "bearer",
         "nombre": persona.nombre,
         "correo": persona.correo,
-        "roles": roles_texto
+        "roles": roles_texto,
+        "permisos": lista_permisos
     }
 
     if alumno:

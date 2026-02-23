@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from app.database.database import engine
 from app.database.base import Base
@@ -10,7 +11,13 @@ from app.models.rol import Rol
 from app.models.permiso import Permiso
 from app.models.usuario_rol import UsuarioRol
 from app.models.rol_permiso import RolPermiso
+from app.models.biblioteca import Biblioteca
+from app.models.motivo import Motivo
+from app.models.metodos_acceso import MetodoAcceso
+from app.models.entrada_biblioteca import EntradaBiblioteca
+
 from app.core.init_db import create_db
+from app.routes import usuarios_routes
 from app.routes import alumnos_routes
 from app.routes import carreras_routes
 from app.routes import auth_routes
@@ -23,6 +30,15 @@ from app.routes import permisos_routes
 
 app = FastAPI(title="Infomatrix API")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],     
+    allow_credentials=True,
+    allow_methods=["*"],    
+    allow_headers=["*"],      
+)
+
+app.include_router(usuarios_routes.router)
 app.include_router(alumnos_routes.router)
 app.include_router(rol_routes.router)
 app.include_router(carreras_routes.router)

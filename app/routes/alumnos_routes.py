@@ -46,13 +46,13 @@ def updateAlumno(
     except ValueError as e:
         raise HTTPException(404, str(e))
 
-@router.delete("/{id_alumno}")
-def deleteAlumno(
+@router.patch("/{id_alumno}")
+def toggleEstado(
     id_alumno: int,
     db: Session = Depends(get_db),
-    user = Depends(require_permission("eliminar_alumno"))
+    user = Depends(require_permission("editar_alumno")) 
 ):
     try:
-        return eliminar_alumno(db, id_alumno)
+        return cambiar_estado_alumno(db, id_alumno)
     except ValueError as e:
         raise HTTPException(404, str(e))
