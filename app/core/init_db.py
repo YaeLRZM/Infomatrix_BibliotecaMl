@@ -10,6 +10,8 @@ from app.models.rol_permiso import RolPermiso
 from app.models.carrera import Carrera
 from app.models.biblioteca import Biblioteca
 from app.core.security import hash_password
+from app.models.metodos_acceso import MetodoAcceso
+from app.models.motivo import Motivo
 
 def create_db():
     db: Session = SessionLocal()
@@ -28,6 +30,25 @@ def create_db():
         ))
         db.commit()
         print("Biblioteca Central creada")
+
+    print("Verificando métodos de acceso a la biblioteca...")
+    metodos = [
+        {"id": 1, "nombre": "Lector QR"},
+        {"id": 2, "nombre": "Ingreso Manual"}
+    ]
+    for m in metodos:
+        if not db.query(MetodoAcceso).filter_by(id_metodo_acceso=m["id"]).first():
+            db.add(MetodoAcceso(id_metodo_acceso=m["id"], nombre=m["nombre"]))
+    db.commit()
+
+    print("Verificando motivos de control de acceso...")
+    motivos = [
+        {"id": 1, "nombre": "Usuario Inactivo", "descripcion": "El alumno está dado de baja o desactivado en el sistema."}
+    ]
+    for m in motivos:
+        if not db.query(Motivo).filter_by(id_motivo=m["id"]).first():
+            db.add(Motivo(id_motivo=m["id"], nombre=m["nombre"], descripcion=m["descripcion"]))
+    db.commit()
 
     print("Verificando roles...")
 

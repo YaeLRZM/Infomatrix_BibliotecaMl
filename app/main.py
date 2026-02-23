@@ -25,6 +25,8 @@ from app.routes import rol_routes
 from app.routes import usuario_roles_route
 from app.routes import roles_permisos_routes
 from app.routes import permisos_routes
+from app.routes import entradas_routes
+
 
 
 
@@ -46,6 +48,7 @@ app.include_router(auth_routes.router)
 app.include_router(usuario_roles_route.router)
 app.include_router(roles_permisos_routes.router)
 app.include_router(permisos_routes.router)
+app.include_router(entradas_routes.router)
 
 @app.on_event("startup")
 def startup():
