@@ -1,0 +1,21 @@
+Iniciar programa
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    uvicorn app.main:app --reload
+
+Accede a PostgreSQL con un usuario con privilegios (por ejemplo postgres):
+    sudo -u postgres psql
+
+Dentro de la consola de PostgreSQL, ejecuta:
+
+-- Crear usuario (rol) con contraseña
+    CREATE USER load_data WITH PASSWORD 'MyPass123!';
+-- Crear base de datos
+    CREATE DATABASE biblioteca_db2 OWNER load_data;
+
+-- Conceder todos los privilegios (opcional, el owner ya los tiene)
+    GRANT ALL PRIVILEGES ON DATABASE biblioteca_db2 TO load_data;
+
+-- Salir
+    \q
