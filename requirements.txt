@@ -31,3 +31,5 @@ pandas
 seaborn
 numpy
 matplotlib
+scipy>=1.7.0
+joblib
