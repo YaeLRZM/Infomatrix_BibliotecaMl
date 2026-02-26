@@ -25,3 +25,4 @@ Dentro de la consola de PostgreSQL, ejecuta:
 #carga archivo csv y medio lo separa
 #genera graficas png
     python clean_data.py 
+    

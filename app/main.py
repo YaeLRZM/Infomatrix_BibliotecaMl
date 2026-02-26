@@ -10,6 +10,10 @@ from app.models.rol import Rol
 from app.models.permiso import Permiso
 from app.models.usuario_rol import UsuarioRol
 from app.models.rol_permiso import RolPermiso
+from app.models.libro import Libro, Editorial, Clasificacion
+from app.models.prestamo import Prestamo
+from app.models.autor import Autor
+from app.models.keyword import Keyword
 from app.core.init_db import create_db
 from app.routes import alumnos_routes
 from app.routes import carreras_routes
