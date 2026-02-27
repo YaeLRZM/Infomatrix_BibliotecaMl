@@ -2,7 +2,7 @@
 Script de validación para los registros de entrada_biblioteca.
 
 Valida:
-1. Cantidad de registros (debe ser 10,000)
+1. Cantidad de registros (debe ser 20,000)
 2. Distribución de carreras (según proporciones)
 3. Fechas (solo lunes a viernes)
 4. Horarios (8am a 7pm)

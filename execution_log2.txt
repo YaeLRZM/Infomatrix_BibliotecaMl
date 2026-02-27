@@ -1,0 +1,55 @@
+2026-02-27 03:07:09 - numexpr.utils - INFO - NumExpr defaulting to 8 threads.
+2026-02-27 03:07:09 - __main__ - INFO - 
+
+2026-02-27 03:07:09 - __main__ - INFO - 
+
+2026-02-27 03:07:09 - __main__ - INFO - ╔==============================================================================╗
+2026-02-27 03:07:09 - __main__ - INFO - ╔==============================================================================╗
+2026-02-27 03:07:09 - __main__ - INFO - ║ EJECUCIÓN COMPLETA: GENERACIÓN DE PRÉSTAMOS + ENTRENAMIENTO ML + VALIDACIÓN  ║
+2026-02-27 03:07:09 - __main__ - INFO - ║ EJECUCIÓN COMPLETA: GENERACIÓN DE PRÉSTAMOS + ENTRENAMIENTO ML + VALIDACIÓN  ║
+2026-02-27 03:07:09 - __main__ - INFO - ║                     Iniciado: 2026-02-27T03:07:09.325430                     ║
+2026-02-27 03:07:09 - __main__ - INFO - ║                     Iniciado: 2026-02-27T03:07:09.325430                     ║
+2026-02-27 03:07:09 - __main__ - INFO - ╚==============================================================================╝
+2026-02-27 03:07:09 - __main__ - INFO - ╚==============================================================================╝
+2026-02-27 03:07:09 - __main__ - INFO - ================================================================================
+2026-02-27 03:07:09 - __main__ - INFO - ================================================================================
+2026-02-27 03:07:09 - __main__ - INFO - PASO 1: GENERANDO 10,000 PRÉSTAMOS SIMULADOS
+2026-02-27 03:07:09 - __main__ - INFO - PASO 1: GENERANDO 10,000 PRÉSTAMOS SIMULADOS
+2026-02-27 03:07:09 - __main__ - INFO - ================================================================================
+2026-02-27 03:07:09 - __main__ - INFO - ================================================================================
+2026-02-27 03:07:09 - __main__ - INFO -  Usuarios disponibles: 1,457
+2026-02-27 03:07:09 - __main__ - INFO -  Usuarios disponibles: 1,457
+2026-02-27 03:07:09 - __main__ - INFO -  Libros disponibles: 12,065
+2026-02-27 03:07:09 - __main__ - INFO -  Libros disponibles: 12,065
+2026-02-27 03:07:09 - __main__ - INFO -  Préstamos existentes: 7,047
+2026-02-27 03:07:09 - __main__ - INFO -  Préstamos existentes: 7,047
+2026-02-27 03:07:10 - __main__ - INFO -    Generados: 2,000/10,000
+2026-02-27 03:07:10 - __main__ - INFO -    Generados: 2,000/10,000
+2026-02-27 03:07:10 - __main__ - INFO -    Generados: 4,000/10,000
+2026-02-27 03:07:10 - __main__ - INFO -    Generados: 4,000/10,000
+2026-02-27 03:07:11 - __main__ - INFO -    Generados: 6,000/10,000
+2026-02-27 03:07:11 - __main__ - INFO -    Generados: 6,000/10,000
+2026-02-27 03:07:11 - __main__ - INFO -    Generados: 8,000/10,000
+2026-02-27 03:07:11 - __main__ - INFO -    Generados: 8,000/10,000
+2026-02-27 03:07:12 - __main__ - INFO -    Generados: 10,000/10,000
+2026-02-27 03:07:12 - __main__ - INFO -    Generados: 10,000/10,000
+2026-02-27 03:07:12 - __main__ - INFO -  Guardando 10,000 préstamos en BD...
+2026-02-27 03:07:12 - __main__ - INFO -  Guardando 10,000 préstamos en BD...
+2026-02-27 03:07:13 - __main__ - INFO -  PASO 1 COMPLETADO
+2026-02-27 03:07:13 - __main__ - INFO -  PASO 1 COMPLETADO
+2026-02-27 03:07:13 - __main__ - INFO -   ✓ Nuevos préstamos generados: 10,000
+2026-02-27 03:07:13 - __main__ - INFO -   ✓ Nuevos préstamos generados: 10,000
+2026-02-27 03:07:13 - __main__ - INFO -   ✓ Duplicados evitados: 14
+2026-02-27 03:07:13 - __main__ - INFO -   ✓ Duplicados evitados: 14
+2026-02-27 03:07:13 - __main__ - INFO -   ✓ Total de préstamos en BD: 19,243
+2026-02-27 03:07:13 - __main__ - INFO -   ✓ Total de préstamos en BD: 19,243
+2026-02-27 03:07:13 - __main__ - INFO - 
+================================================================================
+2026-02-27 03:07:13 - __main__ - INFO - 
+================================================================================
+2026-02-27 03:07:13 - __main__ - INFO - PASO 2: EJECUTANDO ENTRENAMIENTO COMPLETO DEL MODELO
+2026-02-27 03:07:13 - __main__ - INFO - PASO 2: EJECUTANDO ENTRENAMIENTO COMPLETO DEL MODELO
+2026-02-27 03:07:13 - __main__ - INFO - ================================================================================
+2026-02-27 03:07:13 - __main__ - INFO - ================================================================================
+/home/mcquen/Documentos/Infomatrix_BibliotecaMl/app/ml/training.py:33: SAWarning: SELECT statement has a cartesian product between FROM element(s) "libros" and FROM element "prestamos".  Apply join condition(s) between each element to resolve.
+  ).scalar() or 0

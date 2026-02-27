@@ -1,0 +1,170 @@
+2026-02-27 03:06:24 - numexpr.utils - INFO - NumExpr defaulting to 8 threads.
+2026-02-27 03:06:24 - __main__ - INFO - 
+
+2026-02-27 03:06:24 - __main__ - INFO - 
+
+2026-02-27 03:06:24 - __main__ - INFO - ╔==============================================================================╗
+2026-02-27 03:06:24 - __main__ - INFO - ╔==============================================================================╗
+2026-02-27 03:06:24 - __main__ - INFO - ║ EJECUCIÓN COMPLETA: GENERACIÓN DE PRÉSTAMOS + ENTRENAMIENTO ML + VALIDACIÓN  ║
+2026-02-27 03:06:24 - __main__ - INFO - ║ EJECUCIÓN COMPLETA: GENERACIÓN DE PRÉSTAMOS + ENTRENAMIENTO ML + VALIDACIÓN  ║
+2026-02-27 03:06:24 - __main__ - INFO - ║                     Iniciado: 2026-02-27T03:06:24.951364                     ║
+2026-02-27 03:06:24 - __main__ - INFO - ║                     Iniciado: 2026-02-27T03:06:24.951364                     ║
+2026-02-27 03:06:24 - __main__ - INFO - ╚==============================================================================╝
+2026-02-27 03:06:24 - __main__ - INFO - ╚==============================================================================╝
+2026-02-27 03:06:24 - __main__ - INFO - ================================================================================
+2026-02-27 03:06:24 - __main__ - INFO - ================================================================================
+2026-02-27 03:06:24 - __main__ - INFO - PASO 1: GENERANDO 10,000 PRÉSTAMOS SIMULADOS
+2026-02-27 03:06:24 - __main__ - INFO - PASO 1: GENERANDO 10,000 PRÉSTAMOS SIMULADOS
+2026-02-27 03:06:24 - __main__ - INFO - ================================================================================
+2026-02-27 03:06:24 - __main__ - INFO - ================================================================================
+2026-02-27 03:06:24 - __main__ - ERROR -  Error en PASO 1: When initializing mapper Mapper[Libro(libros)], expression 'libros_autores' failed to locate a name ("name 'libros_autores' is not defined"). If this is a class name, consider adding this relationship() to the <class 'app.models.libro.Libro'> class after both dependent classes have been defined.
+2026-02-27 03:06:24 - __main__ - ERROR -  Error en PASO 1: When initializing mapper Mapper[Libro(libros)], expression 'libros_autores' failed to locate a name ("name 'libros_autores' is not defined"). If this is a class name, consider adding this relationship() to the <class 'app.models.libro.Libro'> class after both dependent classes have been defined.
+2026-02-27 03:06:24 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/clsregistry.py", line 533, in __call__
+    x = eval(self.arg, globals(), self._dict)
+  File "<string>", line 1, in <module>
+NameError: name 'libros_autores' is not defined
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mcquen/Documentos/Infomatrix_BibliotecaMl/app/services/execute_full_training.py", line 49, in paso_1_generar_prestamos
+    usuarios = session.query(Usuario).all()
+               ~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 276, in __init__
+    self._set_entities(entities)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 289, in _set_entities
+    coercions.expect(
+    ~~~~~~~~~~~~~~~~^
+        roles.ColumnsClauseRole,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        post_inspect=True,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/sql/coercions.py", line 389, in expect
+    insp._post_inspect
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 1338, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ~~~~~~~~~^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 2733, in _post_inspect
+    self._check_configure()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 2410, in _check_configure
+    _configure_registries({self.registry}, cascade=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 4227, in _configure_registries
+    _do_configure_registries(registries, cascade)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 4268, in _do_configure_registries
+    mapper._post_configure_properties()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 2427, in _post_configure_properties
+    prop.init()
+    ~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/interfaces.py", line 595, in init
+    self.do_init()
+    ~~~~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/relationships.py", line 1654, in do_init
+    self._process_dependent_arguments()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/relationships.py", line 1695, in _process_dependent_arguments
+    rel_arg._resolve_against_registry(self._clsregistry_resolvers[1])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/relationships.py", line 270, in _resolve_against_registry
+    self.resolved = clsregistry_resolver(
+                    ~~~~~~~~~~~~~~~~~~~~~
+        attr_value, self.name == "secondary"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    )()
+    ~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/clsregistry.py", line 540, in __call__
+    self._raise_for_name(n.args[0], n)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/clsregistry.py", line 501, in _raise_for_name
+    raise exc.InvalidRequestError(
+    ...<5 lines>...
+    ) from err
+sqlalchemy.exc.InvalidRequestError: When initializing mapper Mapper[Libro(libros)], expression 'libros_autores' failed to locate a name ("name 'libros_autores' is not defined"). If this is a class name, consider adding this relationship() to the <class 'app.models.libro.Libro'> class after both dependent classes have been defined.
+
+2026-02-27 03:06:24 - __main__ - ERROR - Traceback (most recent call last):
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/clsregistry.py", line 533, in __call__
+    x = eval(self.arg, globals(), self._dict)
+  File "<string>", line 1, in <module>
+NameError: name 'libros_autores' is not defined
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/mcquen/Documentos/Infomatrix_BibliotecaMl/app/services/execute_full_training.py", line 49, in paso_1_generar_prestamos
+    usuarios = session.query(Usuario).all()
+               ~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/session.py", line 2941, in query
+    return self._query_cls(entities, self, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 276, in __init__
+    self._set_entities(entities)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/query.py", line 289, in _set_entities
+    coercions.expect(
+    ~~~~~~~~~~~~~~~~^
+        roles.ColumnsClauseRole,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        post_inspect=True,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/sql/coercions.py", line 389, in expect
+    insp._post_inspect
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py", line 1338, in __get__
+    obj.__dict__[self.__name__] = result = self.fget(obj)
+                                           ~~~~~~~~~^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 2733, in _post_inspect
+    self._check_configure()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 2410, in _check_configure
+    _configure_registries({self.registry}, cascade=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 4227, in _configure_registries
+    _do_configure_registries(registries, cascade)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 4268, in _do_configure_registries
+    mapper._post_configure_properties()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/mapper.py", line 2427, in _post_configure_properties
+    prop.init()
+    ~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/interfaces.py", line 595, in init
+    self.do_init()
+    ~~~~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/relationships.py", line 1654, in do_init
+    self._process_dependent_arguments()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/relationships.py", line 1695, in _process_dependent_arguments
+    rel_arg._resolve_against_registry(self._clsregistry_resolvers[1])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/relationships.py", line 270, in _resolve_against_registry
+    self.resolved = clsregistry_resolver(
+                    ~~~~~~~~~~~~~~~~~~~~~
+        attr_value, self.name == "secondary"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    )()
+    ~^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/clsregistry.py", line 540, in __call__
+    self._raise_for_name(n.args[0], n)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/mcquen/anaconda3/lib/python3.13/site-packages/sqlalchemy/orm/clsregistry.py", line 501, in _raise_for_name
+    raise exc.InvalidRequestError(
+    ...<5 lines>...
+    ) from err
+sqlalchemy.exc.InvalidRequestError: When initializing mapper Mapper[Libro(libros)], expression 'libros_autores' failed to locate a name ("name 'libros_autores' is not defined"). If this is a class name, consider adding this relationship() to the <class 'app.models.libro.Libro'> class after both dependent classes have been defined.
+
+2026-02-27 03:06:24 - __main__ - ERROR -  Abortando: Error en PASO 1
+2026-02-27 03:06:24 - __main__ - ERROR -  Abortando: Error en PASO 1
+Advertencia: No se pudo crear handler de archivo: [Errno 13] Permission denied: '/var/log/biblioteca_ml.log'
