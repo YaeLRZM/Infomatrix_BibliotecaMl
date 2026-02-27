@@ -25,4 +25,8 @@ Dentro de la consola de PostgreSQL, ejecuta:
 #carga archivo csv y medio lo separa
 #genera graficas png
     python clean_data.py 
-    
+
+-- cargar datos
+load_data.py //API
+migrate2.py     //to psql
+load_prestamos.py   //prestamos
