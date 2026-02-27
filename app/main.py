@@ -24,6 +24,7 @@ from app.models.score_libro import ScoreLibro
 from app.models.entrenamiento_ml import EntrenabilidadML
 
 from app.core.init_db import create_db
+from app.core.scheduler import iniciar_scheduler, detener_scheduler
 from app.routes import usuarios_routes
 from app.routes import alumnos_routes
 from app.routes import carreras_routes
@@ -63,6 +64,17 @@ def startup():
     Base.metadata.create_all(bind=engine)
     create_db()
     print("Base de datos creada y administrador inicializado")
+    
+    # Iniciar scheduler de entrenamiento ML automático
+    iniciar_scheduler()
+    print("Scheduler de ML iniciado - Entrenamiento cada 24 horas")
+
+
+@app.on_event("shutdown")
+def shutdown():
+    """Detener scheduler al apagar la aplicación"""
+    detener_scheduler()
+    print("Scheduler detenido")
 
 @app.get("/")
 def root():
