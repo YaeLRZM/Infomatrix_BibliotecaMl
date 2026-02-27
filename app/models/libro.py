@@ -17,13 +17,13 @@ class Editorial(Base):
 class Clasificacion(Base):
     __tablename__ = 'clasificaciones'
     clasificacion_id = Column(Integer, primary_key=True, autoincrement=True)
-    dewey_numero = Column(String(100))          # antes 20
-    color = Column(String(100))                  # antes 50
-    cutter = Column(String(100))                  # antes 50
-    clasificacion_completa = Column(String(500), unique=True, nullable=False)  # antes 200
+    dewey_numero = Column(String(100))          
+    color = Column(String(100))                  
+    cutter = Column(String(100))                  
+    clasificacion_completa = Column(String(500), unique=True, nullable=False)  
     libros = relationship('Libro', back_populates='clasificacion')
 
-                                   # antes 20
+                                 
 class Libro(Base):
     __tablename__ = 'libros'
     # __table_args__ = (
@@ -39,6 +39,10 @@ class Libro(Base):
     año_publicacion = Column(Integer)
     resumen = Column(Text)
     url_imagen = Column(String(500))
+    
+    # ML fields: contador dinámico de préstamos para ponderación
+    frecuencia_prestamos = Column(Integer, default=0)  
+    popularidad_score = Column(Integer, default=0) 
 
     # Claves foráneas
     clasificacion_id = Column(Integer, ForeignKey('clasificaciones.clasificacion_id'))

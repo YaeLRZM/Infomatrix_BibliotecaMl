@@ -11,5 +11,7 @@ class Usuario(Base):
     password = Column(String)
     activo = Column(Boolean, default=True)
 
-
+    # Relaciones
     prestamos = relationship('Prestamo', back_populates='usuario')
+    preferencias_keywords = relationship('PreferenciaUsuario', back_populates='usuario', cascade='all, delete-orphan')
+    scores_libros = relationship('ScoreLibro', back_populates='usuario', cascade='all, delete-orphan')

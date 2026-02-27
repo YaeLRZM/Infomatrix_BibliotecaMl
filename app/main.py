@@ -19,6 +19,9 @@ from app.models.biblioteca import Biblioteca
 from app.models.motivo import Motivo
 from app.models.metodos_acceso import MetodoAcceso
 from app.models.entrada_biblioteca import EntradaBiblioteca
+from app.models.preferencia_usuario import PreferenciaUsuario
+from app.models.score_libro import ScoreLibro
+from app.models.entrenamiento_ml import EntrenabilidadML
 
 from app.core.init_db import create_db
 from app.routes import usuarios_routes
