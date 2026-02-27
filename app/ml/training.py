@@ -24,16 +24,26 @@ def actualizar_frecuencia_prestamos(session: Session) -> int:
     Returns:
         int: número de libros actualizados
     """
+    from sqlalchemy import text
+    
+    # Obtener frecuencias directamente de la tabla de préstamos
+    frecuencias = session.execute(text("""
+        SELECT libro_id, COUNT(*) as freq
+        FROM prestamos
+        GROUP BY libro_id
+    """)).fetchall()
+    
+    # Crear diccionario para búsqueda rápida
+    freq_dict = {libro_id: freq for libro_id, freq in frecuencias}
+    
+    # Actualizar cada libro
     libros = session.query(Libro).all()
     count = 0
     
     for libro in libros:
-        n_prestamos = session.query(func.count(Libro.prestamos)).filter(
-            Libro.libro_id == libro.libro_id
-        ).scalar() or 0
-        
-        if libro.frecuencia_prestamos != n_prestamos:
-            libro.frecuencia_prestamos = n_prestamos
+        nueva_freq = freq_dict.get(libro.libro_id, 0)
+        if libro.frecuencia_prestamos != nueva_freq:
+            libro.frecuencia_prestamos = nueva_freq
             count += 1
     
     session.commit()
