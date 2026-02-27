@@ -8,12 +8,49 @@ from app.models.usuario_rol import UsuarioRol
 from app.models.permiso import Permiso
 from app.models.rol_permiso import RolPermiso
 from app.models.carrera import Carrera
+from app.models.biblioteca import Biblioteca
 from app.core.security import hash_password
+from app.models.metodos_acceso import MetodoAcceso
+from app.models.motivo import Motivo
 
 def create_db():
     db: Session = SessionLocal()
 
     print("Verificando sistema...")
+
+    biblioteca = db.query(Biblioteca).filter_by(
+        nombre="Biblioteca Ing. Víctor Bravo Ahuja - Instituto Tecnológico de Oaxaca"
+    ).first()
+
+    if not biblioteca:
+        db.add(Biblioteca(
+            nombre="Biblioteca Ing. Víctor Bravo Ahuja - Instituto Tecnológico de Oaxaca",
+            clave="BLIBIOTECAVBA",
+            direccion="Av. Ing. Víctor Bravo Ahuja No. 125. Esq. Calzada Tecnológico, Centro, CP 68030, Oaxaca de Juárez, Oaxaca"
+        ))
+        db.commit()
+        print("Biblioteca Central creada")
+
+    print("Verificando métodos de acceso a la biblioteca...")
+    metodos = [
+        {"id": 1, "nombre": "Lector QR"},
+        {"id": 2, "nombre": "Ingreso Manual"}
+    ]
+    for m in metodos:
+        if not db.query(MetodoAcceso).filter_by(id_metodo_acceso=m["id"]).first():
+            db.add(MetodoAcceso(id_metodo_acceso=m["id"], nombre=m["nombre"]))
+    db.commit()
+
+    print("Verificando motivos de control de acceso...")
+    motivos = [
+        {"id": 1, "nombre": "Usuario Inactivo", "descripcion": "El alumno está dado de baja o desactivado en el sistema."}
+    ]
+    for m in motivos:
+        if not db.query(Motivo).filter_by(id_motivo=m["id"]).first():
+            db.add(Motivo(id_motivo=m["id"], nombre=m["nombre"], descripcion=m["descripcion"]))
+    db.commit()
+
+    print("Verificando roles...")
 
     roles = ["admin", "personal", "alumno"]
 
@@ -27,16 +64,16 @@ def create_db():
         "crear_usuario","editar_usuario","eliminar_usuario","ver_usuarios",
 
         # Control de carreras
-        "crear_carrera","editar_carrera","eliminar_carrera",
+        "crear_carrera","editar_carrera","eliminar_carrera","ver_carreras",
 
         # Control de alumnos
         "crear_alumno","editar_alumno","eliminar_alumno","ver_alumnos",
 
         # Control de roles
-        "crear_rol","editar_rol","eliminar_rol","ver_roles",
+        "crear_rol","editar_rol","eliminar_rol","ver_roles","asignar_roles","quitar_roles",
 
         # Control de permisos
-        "crear_permiso","editar_permiso","eliminar_permiso","ver_permisos",
+        "crear_permiso","editar_permiso","eliminar_permiso","ver_permisos", "asignar_permisos","quitar_permisos",
 
         # Reportes
         "crear_reportes","editar_reportes","eliminar_reportes","ver_reportes",
@@ -136,12 +173,12 @@ def create_db():
     print("Carreras registradas")
 
     persona = db.query(Persona).filter_by(
-        correo="admin@infomatrix.com"
+        correo="admin@itoaxaca.edu.mx"
     ).first()
 
     if not persona:
         persona = Persona(
-            correo="admin@infomatrix.com",
+            correo="admin@itoaxaca.edu.mx",
             nombre="Administrador",
             fecha_creacion=datetime.now()
         )

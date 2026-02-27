@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from app.database.database import engine
 from app.database.base import Base
@@ -14,18 +15,43 @@ from app.models.libro import Libro, Editorial, Clasificacion
 from app.models.prestamo import Prestamo
 from app.models.autor import Autor
 from app.models.keyword import Keyword
+from app.models.biblioteca import Biblioteca
+from app.models.motivo import Motivo
+from app.models.metodos_acceso import MetodoAcceso
+from app.models.entrada_biblioteca import EntradaBiblioteca
+
 from app.core.init_db import create_db
+from app.routes import usuarios_routes
 from app.routes import alumnos_routes
 from app.routes import carreras_routes
 from app.routes import auth_routes
-
+from app.routes import rol_routes
+from app.routes import usuario_roles_route
+from app.routes import roles_permisos_routes
+from app.routes import permisos_routes
+from app.routes import entradas_routes
+from app.routes import reportes_routes
 
 app = FastAPI(title="Infomatrix API")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],     
+    allow_credentials=True,
+    allow_methods=["*"],    
+    allow_headers=["*"],      
+)
+
+app.include_router(usuarios_routes.router)
 app.include_router(alumnos_routes.router)
+app.include_router(rol_routes.router)
 app.include_router(carreras_routes.router)
 app.include_router(auth_routes.router)
-
+app.include_router(usuario_roles_route.router)
+app.include_router(roles_permisos_routes.router)
+app.include_router(permisos_routes.router)
+app.include_router(entradas_routes.router)
+app.include_router(reportes_routes.router)
 
 @app.on_event("startup")
 def startup():
