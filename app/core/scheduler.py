@@ -10,13 +10,10 @@ from apscheduler.triggers.cron import CronTrigger
 from sqlalchemy.orm import sessionmaker
 from app.database.database import engine
 from app.ml.training import entrenar_modelo_completo
+from app.core.logging_config import configurar_logging
 
 # Configurar logging
-logger = logging.getLogger(__name__)
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
+logger = configurar_logging(__name__)
 
 # Variable global para almacenar el scheduler
 scheduler = BackgroundScheduler()
