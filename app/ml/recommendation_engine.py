@@ -199,7 +199,7 @@ class RecommendationEngine:
             recomendaciones.append({
                 'libro_id': libro_id,
                 'titulo': libro.titulo,
-                'autor': ', '.join([a.nombre for a in libro.autores]) if libro.autores else 'Desconocido',
+                'autor': ', '.join([a.nombre_normalizado for a in libro.autores]) if libro.autores else 'Desconocido',
                 'url_imagen': libro.url_imagen,
                 'score_final': round(score_final, 2),
                 'score_colaborativo': round(score_colab, 2),
@@ -242,13 +242,14 @@ class RecommendationEngine:
         
         count = 0
         for rec in recomendaciones:
+            # Convertir valores numpy a float nativo de Python
             score_obj = ScoreLibro(
                 usuario_id=usuario_id,
                 libro_id=rec['libro_id'],
-                score_colaborativo=rec['score_colaborativo'],
-                score_contenido=rec['score_contenido'],
-                score_popularidad=rec['score_popularidad'],
-                score_final=rec['score_final'],
+                score_colaborativo=float(rec['score_colaborativo']),
+                score_contenido=float(rec['score_contenido']),
+                score_popularidad=float(rec['score_popularidad']),
+                score_final=float(rec['score_final']),
                 razon_recomendacion=rec['razon']
             )
             self.session.add(score_obj)
@@ -289,7 +290,7 @@ class RecommendationEngine:
                 recomendaciones.append({
                     'libro_id': libro.libro_id,
                     'titulo': libro.titulo,
-                    'autor': ', '.join([a.nombre for a in libro.autores]) if libro.autores else 'Desconocido',
+                    'autor': ', '.join([a.nombre_normalizado for a in libro.autores]) if libro.autores else 'Desconocido',
                     'url_imagen': libro.url_imagen,
                     'score_final': score.score_final,
                     'score_colaborativo': score.score_colaborativo,

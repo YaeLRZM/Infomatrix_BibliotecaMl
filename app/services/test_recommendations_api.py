@@ -471,20 +471,20 @@ class TestRecommendationAPI:
         print("DETALLE DE RECOMENDACIÓN (FORMATO REACT)")
         print("=" * 70)
         
-        print(f"\n📚 Título: {libro.get('titulo')}")
-        print(f"👤 Autor: {libro.get('autor')}")
-        print(f"⭐ Score Final: {libro.get('score_final')}/100")
+        print(f"\n Título: {libro.get('titulo')}")
+        print(f" Autor: {libro.get('autor')}")
+        print(f" Score Final: {libro.get('score_final')}/100")
         print(f"  └─ Colaborativo: {libro.get('score_colaborativo')}/100")
         print(f"  └─ Contenido: {libro.get('score_contenido')}/100")
         print(f"  └─ Popularidad: {libro.get('score_popularidad')}/100")
-        print(f"💡 Razón: {libro.get('razon')}")
+        print(f" Razón: {libro.get('razon')}")
         
         keywords = libro.get('keywords_match', [])
         if keywords:
-            print(f"🏷️  Keywords match: {', '.join(keywords)}")
+            print(f"  Keywords match: {', '.join(keywords)}")
         
         if libro.get('url_imagen'):
-            print(f"🖼️  Portada: {libro.get('url_imagen')[:80]}...")
+            print(f"  Portada: {libro.get('url_imagen')[:80]}...")
         
         print()
 
