@@ -191,51 +191,51 @@ try:
 finally:
      session.close()
 
-# # ======== PASO 3 ========
-# print("[3/3] Validando recomendaciones (5 usuarios)...")
+# ======== PASO 3 ========
+print("[3/3] Validando recomendaciones (5 usuarios)...")
 
-# session = Session()
-# try:
-#     usuarios_con_prefs = session.execute(
-#         text("""
-#             SELECT DISTINCT u.id_usuario, p.nombre, COUNT(pu.id_preferencia) as num_prefs
-#             FROM usuarios u
-#             JOIN personas p ON u.id_persona = p.id_persona
-#             LEFT JOIN preferencias_usuario pu ON u.id_usuario = pu.usuario_id
-#             WHERE pu.id_preferencia IS NOT NULL
-#             GROUP BY u.id_usuario, p.nombre
-#             LIMIT 5
-#         """)
-#     ).fetchall()
+session = Session()
+try:
+    usuarios_con_prefs = session.execute(
+        text("""
+            SELECT DISTINCT u.id_usuario, p.nombre, COUNT(pu.id_preferencia) as num_prefs
+            FROM usuarios u
+            JOIN personas p ON u.id_persona = p.id_persona
+            LEFT JOIN preferencias_usuario pu ON u.id_usuario = pu.usuario_id
+            WHERE pu.id_preferencia IS NOT NULL
+            GROUP BY u.id_usuario, p.nombre
+            LIMIT 5
+        """)
+    ).fetchall()
     
-#     print(f"  Usuarios a validar: {len(usuarios_con_prefs)}\n")
+    print(f"  Usuarios a validar: {len(usuarios_con_prefs)}\n")
     
-#     engine_ml = RecommendationEngine(session, k_vecinos=5)
+    engine_ml = RecommendationEngine(session, k_vecinos=5)
     
-#     for idx, (usuario_id, nombre, num_prefs) in enumerate(usuarios_con_prefs, 1):
-#         print(f"  USUARIO {idx}: ID={usuario_id} | {nombre} | {num_prefs} preferencias")
-#         print("  " + "-" * 76)
+    for idx, (usuario_id, nombre, num_prefs) in enumerate(usuarios_con_prefs, 1):
+        print(f"  USUARIO {idx}: ID={usuario_id} | {nombre} | {num_prefs} preferencias")
+        print("  " + "-" * 76)
         
-#         recos = engine_ml.obtener_recomendaciones_cache(usuario_id, limite=15)
-#         if not recos:
-#             recos = engine_ml.generar_recomendaciones(usuario_id, limite=15)
+        recos = engine_ml.obtener_recomendaciones_cache(usuario_id, limite=15)
+        if not recos:
+            recos = engine_ml.generar_recomendaciones(usuario_id, limite=15)
         
-#         if recos:
-#             for rank, rec in enumerate(recos[:15], 1):
-#                 titulo = rec['titulo'][:50]
-#                 score = rec['score_final']
-#                 print(f"    #{rank:2d}. {titulo}")
-#                 print(f"         Score: {score:.2f} | Colab: {rec['score_colaborativo']:.1f} | Contenido: {rec['score_contenido']:.1f} | Popularidad: {rec['score_popularidad']:.1f}")
-#                 print(f"         Razón: {rec['razon'][:50]}")
-#         else:
-#             print("      Sin recomendaciones disponibles")
+        if recos:
+            for rank, rec in enumerate(recos[:15], 1):
+                titulo = rec['titulo'][:50]
+                score = rec['score_final']
+                print(f"    #{rank:2d}. {titulo}")
+                print(f"         Score: {score:.2f} | Colab: {rec['score_colaborativo']:.1f} | Contenido: {rec['score_contenido']:.1f} | Popularidad: {rec['score_popularidad']:.1f}")
+                print(f"         Razón: {rec['razon'][:50]}")
+        else:
+            print("      Sin recomendaciones disponibles")
         
-#         print()
+        print()
     
-#     print(" Paso 3 completado\n")
+    print(" Paso 3 completado\n")
     
-# finally:
-#     session.close()
+finally:
+    session.close()
 
 # FIN
 print("=" * 80)
