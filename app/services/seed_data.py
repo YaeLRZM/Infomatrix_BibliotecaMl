@@ -7,6 +7,9 @@ import random
 from datetime import datetime, timedelta
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+
+# Importar desde app.main para asegurar que todos los modelos estén inicializados
+from app.main import app
 from app.database.database import engine
 from app.models.usuario import Usuario
 from app.models.libro import Libro
