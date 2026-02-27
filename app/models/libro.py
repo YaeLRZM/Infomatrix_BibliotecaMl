@@ -16,16 +16,14 @@ class Editorial(Base):
 
 class Clasificacion(Base):
     __tablename__ = 'clasificaciones'
-
     clasificacion_id = Column(Integer, primary_key=True, autoincrement=True)
-    dewey_numero = Column(String(20))
-    color = Column(String(50))
-    cutter = Column(String(50))
-    clasificacion_completa = Column(String(200), unique=True, nullable=False)
-
+    dewey_numero = Column(String(100))          # antes 20
+    color = Column(String(100))                  # antes 50
+    cutter = Column(String(100))                  # antes 50
+    clasificacion_completa = Column(String(500), unique=True, nullable=False)  # antes 200
     libros = relationship('Libro', back_populates='clasificacion')
 
-
+                                   # antes 20
 class Libro(Base):
     __tablename__ = 'libros'
     # __table_args__ = (
@@ -33,10 +31,10 @@ class Libro(Base):
     # )
 
     libro_id = Column(Integer, primary_key=True, autoincrement=True)
-    adquisicion_id = Column(String(20), unique=True, index=True)  # Número de adquisición
+    adquisicion_id = Column(String(50), unique=True, index=True)  # Número de adquisición
     titulo = Column(String(500), nullable=False)
-    isbn = Column(String(20), index=True)
-    issn = Column(String(20))
+    isbn = Column(String(50), index=True)
+    issn = Column(String(50))
     tipo = Column(String(10))
     año_publicacion = Column(Integer)
     resumen = Column(Text)
