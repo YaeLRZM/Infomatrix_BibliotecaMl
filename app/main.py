@@ -34,6 +34,7 @@ from app.routes import roles_permisos_routes
 from app.routes import permisos_routes
 from app.routes import entradas_routes
 from app.routes import reportes_routes
+from app.routes import recommendations_routes
 
 app = FastAPI(title="Infomatrix API")
 
@@ -55,6 +56,7 @@ app.include_router(roles_permisos_routes.router)
 app.include_router(permisos_routes.router)
 app.include_router(entradas_routes.router)
 app.include_router(reportes_routes.router)
+app.include_router(recommendations_routes.router)
 
 @app.on_event("startup")
 def startup():
