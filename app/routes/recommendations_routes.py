@@ -142,8 +142,7 @@ def guardar_preferencias(
 )
 def obtener_preferencias(
     usuario_id: int,
-    session: Session = Depends(get_db),
-    current_user: Usuario = Depends(get_current_user)
+    session: Session = Depends(get_db)
 ):
     """
     Obtiene las preferencias (keywords) guardadas del usuario.
@@ -186,7 +185,6 @@ def obtener_preferencias(
 def obtener_recomendaciones(
     usuario_id: int,
     session: Session = Depends(get_db),
-    current_user: Usuario = Depends(get_current_user),
     recalcular: bool = False  # Query param para forzar recálculo
 ):
     """
@@ -280,8 +278,7 @@ def obtener_recomendaciones(
     description="Devuelve lista de keywords del sistema con frecuencia de uso"
 )
 def listar_keywords(
-    session: Session = Depends(get_db),
-    current_user: Usuario = Depends(get_current_user)
+    session: Session = Depends(get_db)
 ):
     """
     Retorna todas las keywords disponibles en el sistema.
@@ -321,8 +318,7 @@ def listar_keywords(
     description="Información sobre el último entrenamiento y próximo"
 )
 def estado_modelo(
-    session: Session = Depends(get_db),
-    current_user: Usuario = Depends(get_current_user)
+    session: Session = Depends(get_db)
 ):
     """
     Retorna el estado del uso del modelo de Machine Learning.
