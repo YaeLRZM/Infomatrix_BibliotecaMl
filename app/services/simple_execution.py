@@ -168,7 +168,7 @@ try:
                     n = engine_ml.guardar_recomendaciones_cache(usuario.id_usuario, recos)
                     scores_gen += n
             
-            usuarios_proc += 1
+            usuarios_proc += 1 
             
             if usuarios_proc % 10 == 0:
                 print(f"    {usuarios_proc}/{len(usuarios)} usuarios procesados")

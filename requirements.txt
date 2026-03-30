@@ -25,7 +25,7 @@ python-jose==3.5.0
 rsa==4.9.1
 scikit-learn==1.8.0
 scipy==1.17.1
-SQLAlchemy==2.0.46
+SQLAlchemy==2.0.46 
 starlette==0.52.1 
 typing-inspection==0.4.2 
 uvicorn==0.40.0 
